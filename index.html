@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fbf3ef">
+
+<title>Estherensa — Mon histoire préférée</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #fbf3ef;
+    --paper: #fffaf7;
+    --pink: #efd8d2;
+    --rose: #bd8585;
+    --dark-rose: #956666;
+    --brown: #604b48;
+    --gold: #c9a77c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    overflow-x: hidden;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--dark-rose);
+    outline-offset: 4px;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+}
+
+.script {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rose);
+}
+
+/* PAGES */
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    padding: 28px 20px;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.screen.active {
+    display: flex;
+    animation: pageEnter .55s ease both;
+}
+
+.screen.leaving {
+    display: flex;
+    pointer-events: none;
+    animation: pageLeave .28s ease both;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pageLeave {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+/* DECORATIONS */
+
+.decor-heart {
+    position: absolute;
+    color: rgba(189,133,133,.16);
+    font-size: 36px;
+    pointer-events: none;
+    animation: floatHeart 5s ease-in-out infinite;
+}
+
+.decor-heart.one {
+    top: 12%;
+    left: 9%;
+}
+
+.decor-heart.two {
+    bottom: 13%;
+    right: 10%;
+    animation-delay: 1.5s;
+}
+
+@keyframes floatHeart {
+    0%,100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-14px) rotate(8deg); }
+}
+
+/* BUTTONS */
+
+.primary-btn {
+    border: none;
+    background: var(--dark-rose);
+    color: white;
+    padding: 15px 27px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: .3s;
+    box-shadow: 0 8px 22px rgba(149,102,102,.18);
+}
+
+.primary-btn:active {
+    transform: scale(.97);
+}
+
+.primary-btn:hover {
+    background: #805555;
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: transparent;
+    border: 1px solid rgba(149,102,102,.35);
+    color: var(--dark-rose);
+    padding: 12px 22px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.secondary-btn:hover {
+    background: rgba(189,133,133,.1);
+}
+
+/* MUSIC PLAYER */
+
+.music-player {
+    position: fixed;
+    z-index: 100;
+    top: 14px;
+    right: 13px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: rgba(255,250,247,.94);
+    border: 1px solid rgba(189,133,133,.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 8px 12px;
+    border-radius: 40px;
+    box-shadow: 0 5px 20px rgba(80,50,50,.08);
+}
+
+.music-btn {
+    border: none;
+    background: var(--dark-rose);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.music-label {
+    font-size: 10px;
+    color: var(--brown);
+    letter-spacing: .4px;
+}
+
+.music-bars {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 16px;
+}
+
+.music-bars span {
+    width: 2px;
+    height: 5px;
+    background: var(--rose);
+    border-radius: 3px;
+}
+
+.music-bars.playing span {
+    animation: equalizer .7s infinite alternate ease-in-out;
+}
+
+.music-bars span:nth-child(2) { animation-delay: .2s; }
+.music-bars span:nth-child(3) { animation-delay: .4s; }
+.music-bars span:nth-child(4) { animation-delay: .1s; }
+
+@keyframes equalizer {
+    to { height: 15px; }
+}
+
+/* PASSWORD */
+
+#passwordScreen {
+    background:
+        radial-gradient(circle at 20% 20%, #f3dcd6, transparent 35%),
+        linear-gradient(140deg, #fbf5f0, #f1ded8);
+}
+
+.password-card {
+    width: 100%;
+    max-width: 390px;
+    padding: 43px 27px;
+    background: rgba(255,250,247,.8);
+    border: 1px solid rgba(189,133,133,.22);
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(105,65,65,.08);
+    position: relative;
+    z-index: 2;
+}
+
+.rose-icon {
+    font-size: 36px;
+    margin-bottom: 18px;
+}
+
+.password-card h1 {
+    font-size: 46px;
+    line-height: 1;
+    margin: 10px 0 15px;
+    color: #795958;
+}
+
+.password-card p {
+    font-size: 12px;
+    line-height: 1.9;
+    color: #927d77;
+    margin-bottom: 24px;
+}
+
+.password-input {
+    width: 100%;
+    border: 1px solid #e4c9c2;
+    background: #fffaf7;
+    padding: 15px;
+    border-radius: 30px;
+    text-align: center;
+    font-size: 15px;
+    color: var(--brown);
+    margin-bottom: 15px;
+    letter-spacing: 3px;
+}
+
+.password-error {
+    font-size: 11px;
+    color: #b35f5f;
+    min-height: 20px;
+    margin-top: 12px;
+}
+
+/* HOME */
+
+#homeScreen {
+    background:
+        radial-gradient(circle at 80% 15%, #f0d8d1, transparent 35%),
+        var(--cream);
+}
+
+.home-content {
+    width: 100%;
+    max-width: 470px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.home-content h1 {
+    font-size: clamp(48px, 12vw, 72px);
+    line-height: .95;
+    color: #795958;
+    margin-top: 14px;
+}
+
+.home-subtitle {
+    margin: 16px auto 25px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 21px;
+    color: #a47b77;
+}
+
+.home-image-frame {
+    width: 230px;
+    height: 290px;
+    margin: 0 auto 28px;
+    padding: 8px;
+    background: var(--paper);
+    border: 1px solid #e6cfc7;
+    box-shadow: 0 18px 45px rgba(90,55,55,.12);
+    transform: rotate(-2deg);
+}
+
+.home-image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.home-note {
+    font-size: 12px;
+    color: #9a807b;
+    margin-bottom: 24px;
+    line-height: 1.9;
+}
+
+/* ALBUM */
+
+#albumScreen {
+    background: linear-gradient(150deg, #fbf5f0, #f3e4de);
+    align-items: flex-start;
+    padding-top: 85px;
+    padding-bottom: 45px;
+}
+
+.album-container {
+    width: 100%;
+    max-width: 560px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.album-header {
+    margin-bottom: 24px;
+}
+
+.album-header h2 {
+    font-size: 43px;
+    margin-top: 8px;
+    color: #795958;
+}
+
+.album-header p {
+    font-size: 11px;
+    color: #a18a83;
+    margin-top: 7px;
+}
+
+.album-book {
+    background: rgba(255,250,247,.9);
+    padding: 14px;
+    border: 1px solid #ead6cf;
+    box-shadow: 0 18px 50px rgba(100,60,60,.09);
+    border-radius: 5px;
+    perspective: 1200px;
+}
+
+.photo-wrap {
+    width: 100%;
+    min-height: 260px;
+    background: #f1e6e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.photo-wrap img {
+    display: block;
+    width: 100%;
+    max-height: 66vh;
+    height: auto;
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: opacity .35s ease;
+}
+
+.photo-wrap img.flip-out {
+    animation: photoFlipOut .24s ease both;
+}
+
+.photo-wrap img.flip-in {
+    animation: photoFlipIn .42s ease both;
+}
+
+@keyframes photoFlipOut {
+    from {
+        opacity: 1;
+        transform: rotateY(0deg);
+    }
+    to {
+        opacity: 0;
+        transform: rotateY(-65deg);
+    }
+}
+
+@keyframes photoFlipIn {
+    from {
+        opacity: 0;
+        transform: rotateY(65deg);
+    }
+    to {
+        opacity: 1;
+        transform: rotateY(0deg);
+    }
+}
+
+.photo-caption {
+    padding: 21px 12px 14px;
+}
+
+.photo-caption h3 {
+    font-size: 28px;
+    color: #805e5b;
+    margin-bottom: 8px;
+}
+
+.photo-caption p {
+    max-width: 390px;
+    margin: auto;
+    font-size: 12px;
+    line-height: 1.9;
+    color: #927d77;
+}
+
+.album-progress {
+    height: 3px;
+    background: #ead8d2;
+    margin-top: 17px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.album-progress-fill {
+    height: 100%;
+    width: 16.66%;
+    background: var(--rose);
+    transition: width .4s ease;
+}
+
+.album-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.album-count {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--dark-rose);
+}
+
+.album-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.round-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid #d9b9b2;
+    background: #fffaf7;
+    color: var(--dark-rose);
+    cursor: pointer;
+    font-size: 18px;
+    transition: .3s;
+}
+
+.round-btn:hover {
+    background: var(--dark-rose);
+    color: white;
+}
+
+.album-bottom {
+    margin-top: 26px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* LETTER */
+
+#letterScreen {
+    background:
+        radial-gradient(circle at 15% 80%, #f2ddd7, transparent 35%),
+        #fbf5f0;
+}
+
+.letter-container {
+    width: 100%;
+    max-width: 540px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.letter-container h2 {
+    font-size: 46px;
+    color: #795958;
+    margin: 10px 0 25px;
+}
+
+.letter-paper {
+    background: #fffaf6;
+    border: 1px solid #ead8d0;
+    padding: 34px 25px;
+    box-shadow: 0 20px 55px rgba(100,60,60,.08);
+    text-align: left;
+    position: relative;
+    transform-origin: top center;
+}
+
+.letter-paper.opening {
+    animation: letterOpen .9s ease both;
+}
+
+@keyframes letterOpen {
+    from {
+        opacity: 0;
+        transform: perspective(800px) rotateX(-15deg) translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: perspective(800px) rotateX(0) translateY(0);
+    }
+}
+
+.letter-paper::before {
+    content: "♡";
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    font-size: 25px;
+    color: #d9b3aa;
+}
+
+.letter-paper p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.85;
+    color: #745d58;
+    margin-bottom: 15px;
+}
+
+.letter-paper .signature {
+    text-align: right;
+    font-style: italic;
+    font-size: 23px;
+    color: var(--dark-rose);
+    margin-top: 25px;
+}
+
+.letter-bottom {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* FINAL */
+
+#finalScreen {
+    background:
+        radial-gradient(circle at 50% 40%, #f2d7d3, transparent 48%),
+        linear-gradient(140deg, #fbf5f0, #f4e2dc);
+    text-align: center;
+}
+
+.final-content {
+    max-width: 440px;
+    position: relative;
+    z-index: 2;
+}
+
+.final-heart {
+    font-size: 65px;
+    display: inline-block;
+    animation: heartbeat 1.5s infinite;
+    filter: drop-shadow(0 8px 12px rgba(170,90,100,.15));
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    15% { transform: scale(1.13); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.09); }
+}
+
+.final-content .eyebrow {
+    margin-top: 25px;
+}
+
+.final-content h2 {
+    font-size: clamp(43px, 11vw, 65px);
+    color: #795958;
+    line-height: 1;
+    margin: 18px 0;
+}
+
+.final-content p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: #a17b76;
+    line-height: 1.6;
+}
+
+.final-signature {
+    margin-top: 30px;
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: #9c7470;
+}
+
+/* LIGHTBOX */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(40,25,25,.93);
+}
+
+.lightbox.open {
+    display: flex;
+    animation: fadeIn .25s ease;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 36px;
+    cursor: pointer;
+    padding: 5px 12px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* IMAGE ERROR */
+
+.image-fallback {
+    width: 100%;
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    color: #987875;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    background: #f1e6e0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 480px) {
+    .screen {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    .music-player {
+        top: 10px;
+        right: 10px;
+        padding: 7px 10px;
+    }
+
+    .music-label {
+        font-size: 9px;
+    }
+
+    #albumScreen {
+        padding-top: 78px;
+    }
+
+    .album-header h2 {
+        font-size: 37px;
+    }
+
+    .album-book {
+        padding: 10px;
+    }
+
+    .photo-wrap {
+        min-height: 220px;
+    }
+
+    .letter-paper {
+        padding: 30px 20px;
+    }
+
+    .letter-paper p {
+        font-size: 18px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- UN SEUL LECTEUR AUDIO POUR TOUTES LES PAGES -->
+
+<audio id="backgroundMusic" loop preload="auto">
+    <source src="audio.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-player">
+    <button class="music-btn" id="musicButton" aria-label="Lancer la musique">▶</button>
+    <span class="music-label" id="musicLabel">Notre chanson</span>
+    <div class="music-bars" id="musicBars">
+        <span></span><span></span><span></span><span></span>
+    </div>
+</div>
+
+
+<!-- PAGE 1 : MOT DE PASSE -->
+
+<section class="screen active" id="passwordScreen">
+
+    <span class="decor-heart one">♡</span>
+    <span class="decor-heart two">♡</span>
+
+    <div class="password-card">
+
+        <div class="rose-icon">🌷</div>
+
+        <div class="eyebrow">Un petit univers rien qu'à toi</div>
+
+        <h1 class="script">Estherensa</h1>
+
+        <p>
+            Il y a des choses qui ne s'expliquent pas.
+            Il suffit parfois d'un souvenir pour comprendre
+            à quel point une personne est précieuse.
+        </p>
+
+        <input
+            type="password"
+            class="password-input"
+            id="passwordInput"
+            placeholder="Notre petit secret"
+            autocomplete="off"
+        >
+
+        <button class="primary-btn" id="enterButton">
+            Entrer dans mon univers ♡
+        </button>
+
+        <div class="password-error" id="passwordError"></div>
+
+    </div>
+</section>
+
+
+<!-- PAGE 2 : ACCUEIL -->
+
+<section class="screen" id="homeScreen">
+
+    <span class="decor-heart one">♡</span>
+    <span class="decor-heart two">♡</span>
+
+    <div class="home-content">
+
+        <div class="eyebrow">À la plus belle de mes histoires</div>
+
+        <h1 class="script">Estherensa.</h1>
+
+        <p class="home-subtitle">
+            Tu es une histoire que j'aime relire.
+        </p>
+
+        <div class="home-image-frame">
+            <img src="B.JPG" alt="Un souvenir d'Estherensa">
+        </div>
+
+        <p class="home-note">
+            J'ai créé ce petit endroit pour toi.<br>
+            Prends ton temps, chaque page a quelque chose à te raconter.
+        </p>
+
+        <button class="primary-btn" onclick="goTo('albumScreen')">
+            Découvrir notre album ♡
+        </button>
+
+    </div>
+</section>
+
+
+<!-- PAGE 3 : ALBUM PHOTO -->
+
+<section class="screen" id="albumScreen">
+
+    <div class="album-container">
+
+        <div class="album-header">
+            <div class="eyebrow">Quelques souvenirs de toi</div>
+            <h2 class="script">Mon album préféré</h2>
+            <p>Six photos, et toujours mille raisons de t'admirer.</p>
+        </div>
+
+        <div class="album-book">
+
+            <div class="photo-wrap" id="photoWrap">
+                <img id="albumImage" src="B.JPG" alt="Photo d'Estherensa">
+            </div>
+
+            <div class="photo-caption">
+                <h3 class="script" id="photoTitle">Ton regard</h3>
+                <p id="photoDescription">
+                    Il y a quelque chose dans ton regard qui attire
+                    naturellement mon attention. Une beauté douce,
+                    sans effort, qui ne ressemble à aucune autre.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="album-progress">
+            <div class="album-progress-fill" id="albumProgress"></div>
+        </div>
+
+        <div class="album-footer">
+
+            <div class="album-count" id="albumCount">01 / 06</div>
+
+            <div class="album-controls">
+                <button class="round-btn" id="previousPhoto" aria-label="Photo précédente">←</button>
+                <button class="round-btn" id="nextPhoto" aria-label="Photo suivante">→</button>
+            </div>
+
+        </div>
+
+        <div class="album-bottom">
+            <button class="secondary-btn" onclick="goTo('homeScreen')">
+                Retour
+            </button>
+
+            <button class="primary-btn" onclick="goTo('letterScreen')">
+                Lire ma lettre ♡
+            </button>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PAGE 4 : LETTRE -->
+
+<section class="screen" id="letterScreen">
+
+    <span class="decor-heart one">♡</span>
+    <span class="decor-heart two">♡</span>
+
+    <div class="letter-container">
+
+        <div class="eyebrow">Quelques mots pour toi</div>
+
+        <h2 class="script">Une lettre, mon amour.</h2>
+
+        <div class="letter-paper" id="letterPaper">
+
+            <p>Mon Estherensa,</p>
+
+            <p>
+                Je voulais simplement te dire merci pour presque deux belles
+                années passées ensemble. Merci pour les souvenirs, les sourires
+                et tous ces moments que nous avons partagés.
+            </p>
+
+            <p>
+                Je sais que j'ai mes défauts et que je ne suis pas toujours
+                parfait, mais je fais de mon mieux chaque jour pour devenir
+                meilleur pour toi.
+            </p>
+
+            <p>
+                Je t'aime profondément. Et lorsque je pense à notre avenir,
+                je ne souhaite qu'une chose : que ce soit toi, la femme avec
+                qui je construirai ma vie.
+            </p>
+
+            <p>
+                Je ne sais pas ce que demain nous réserve, mais j'aimerais
+                continuer cette histoire avec toi, avancer ensemble et créer
+                encore beaucoup de beaux souvenirs.
+            </p>
+
+            <p class="signature">
+                Avec tout mon amour. ♡
+            </p>
+
+        </div>
+
+        <div class="letter-bottom">
+
+            <button class="secondary-btn" onclick="goTo('albumScreen')">
+                Retour à l'album
+            </button>
+
+            <button class="primary-btn" onclick="goTo('finalScreen')">
+                Encore une chose...
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PAGE 5 : FINAL -->
+
+<section class="screen" id="finalScreen">
+
+    <span class="decor-heart one">♡</span>
+    <span class="decor-heart two">♡</span>
+
+    <div class="final-content">
+
+        <div class="final-heart">❤️</div>
+
+        <div class="eyebrow">Et pour finir...</div>
+
+        <h2 class="script">Toi, tout simplement.</h2>
+
+        <p>
+            Parmi toutes les personnes que la vie aurait pu mettre
+            sur mon chemin, je suis heureux qu'elle m'ait permis
+            de te rencontrer.
+        </p>
+
+        <div class="final-signature">
+            Je t'aime mon bébé. ❤️
+        </div>
+
+        <br><br>
+
+        <button class="secondary-btn" onclick="goTo('homeScreen')">
+            Revoir depuis le début
+        </button>
+
+    </div>
+</section>
+
+
+<!-- PHOTO EN PLEIN ÉCRAN -->
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo en plein écran">
+    <button class="lightbox-close" id="closeLightbox" aria-label="Fermer">×</button>
+    <img id="lightboxImage" src="" alt="Photo agrandie">
+</div>
+
+
+<script>
+
+/* =========================================
+   CONFIGURATION ET MOT DE PASSE
+========================================= */
+
+const acceptedPasswords = [
+    "11aout",
+    "1108",
+    "11/08",
+    "11-08"
+];
+
+const passwordInput = document.getElementById("passwordInput");
+const passwordError = document.getElementById("passwordError");
+
+document.getElementById("enterButton").addEventListener("click", checkPassword);
+
+passwordInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") checkPassword();
+});
+
+function checkPassword() {
+
+    const value = passwordInput.value
+        .toLowerCase()
+        .replace(/\s/g, "");
+
+    if (acceptedPasswords.includes(value)) {
+        passwordError.textContent = "";
+        passwordInput.value = "";
+        goTo("homeScreen");
+    } else {
+        passwordError.textContent = "Ce petit univers attend la bonne personne. ♡";
+        passwordInput.value = "";
+        passwordInput.focus();
+    }
+}
+
+
+/* =========================================
+   NAVIGATION ROBUSTE
+========================================= */
+
+const screenIds = [
+    "passwordScreen",
+    "homeScreen",
+    "albumScreen",
+    "letterScreen",
+    "finalScreen"
+];
+
+let currentScreen = "passwordScreen";
+let navigationTimer = null;
+
+function finishNavigation() {
+
+    if (navigationTimer) {
+        clearTimeout(navigationTimer);
+        navigationTimer = null;
+    }
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        if (screen.id !== currentScreen) {
+            screen.classList.remove("active", "leaving");
+            screen.style.display = "none";
+        }
+    });
+
+    const current = document.getElementById(currentScreen);
+
+    current.style.display = "flex";
+    current.classList.remove("leaving");
+    current.classList.add("active");
+}
+
+function goTo(id, fromHistory = false) {
+
+    if (!screenIds.includes(id)) return;
+    if (id === currentScreen) return;
+
+    // Termine proprement une transition précédente
+    finishNavigation();
+
+    const oldScreen = document.getElementById(currentScreen);
+    const newScreen = document.getElementById(id);
+
+    oldScreen.classList.remove("active");
+    oldScreen.classList.add("leaving");
+
+    newScreen.style.display = "flex";
+    newScreen.classList.remove("leaving");
+    newScreen.classList.add("active");
+
+    currentScreen = id;
+
+    if (!fromHistory) {
+        history.pushState(
+            { screen: id },
+            "",
+            "#" + id
+        );
+    }
+
+    window.scrollTo({ top: 0, behavior: "instant" });
+
+    if (id === "letterScreen") {
+        animateLetter();
+    }
+
+    navigationTimer = setTimeout(() => {
+        finishNavigation();
+    }, 300);
+}
+
+function animateLetter() {
+
+    const paper = document.getElementById("letterPaper");
+
+    paper.classList.remove("opening");
+
+    void paper.offsetWidth;
+
+    paper.classList.add("opening");
+}
+
+window.addEventListener("popstate", event => {
+
+    const id = event.state && screenIds.includes(event.state.screen)
+        ? event.state.screen
+        : "passwordScreen";
+
+    if (navigationTimer) {
+        clearTimeout(navigationTimer);
+        navigationTimer = null;
+    }
+
+    currentScreen = id;
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active", "leaving");
+        screen.style.display = "none";
+    });
+
+    const target = document.getElementById(id);
+
+    target.style.display = "flex";
+    target.classList.add("active");
+
+    if (id === "letterScreen") animateLetter();
+
+    window.scrollTo({ top: 0, behavior: "instant" });
+});
+
+// Le visiteur doit toujours commencer par le mot de passe.
+history.replaceState(
+    { screen: "passwordScreen" },
+    "",
+    window.location.pathname + window.location.search
+);
+
+
+/* =========================================
+   ALBUM PHOTO
+========================================= */
+
+const photos = [
+
+    {
+        src: "B.JPG",
+        title: "Ton regard",
+        description: "Il y a quelque chose dans ton regard qui attire naturellement mon attention. Une beauté douce, sans effort, qui ne ressemble à aucune autre."
+    },
+
+    {
+        src: "B1.JPG",
+        title: "Ton sourire",
+        description: "Ce sourire qui donne envie de sourire à son tour. J'aime cette petite lumière que tu dégages et cette manière que tu as de rendre un moment plus beau."
+    },
+
+    {
+        src: "B2.JPG",
+        title: "Ton élégance",
+        description: "Tu as cette façon bien à toi de porter les choses avec grâce. Ton allure, ton charme et ta présence ne passent jamais inaperçus."
+    },
+
+    {
+        src: "B3.JPG",
+        title: "Ta beauté naturelle",
+        description: "Ce que j'aime chez toi, c'est aussi cette beauté qui ne demande aucun effort. Tu as quelque chose d'unique, quelque chose qui t'appartient."
+    },
+
+    {
+        src: "B4.JPG",
+        title: "Une femme à part",
+        description: "Chaque détail de toi raconte quelque chose. Ta façon d'être, ton style et cette présence qui te rend différente à mes yeux."
+    },
+
+    {
+        src: "B5.JPG",
+        title: "Mon Estherensa",
+        description: "Je pourrais regarder cette photo encore et encore. Mais au-delà des images, c'est la personne que tu es qui compte le plus pour moi."
+    }
+
+];
+
+let currentPhoto = 0;
+let photoChanging = false;
+
+const albumImage = document.getElementById("albumImage");
+const photoTitle = document.getElementById("photoTitle");
+const photoDescription = document.getElementById("photoDescription");
+const albumCount = document.getElementById("albumCount");
+const albumProgress = document.getElementById("albumProgress");
+
+function displayPhoto(index) {
+
+    if (photoChanging) return;
+
+    currentPhoto = (index + photos.length) % photos.length;
+
+    const photo = photos[currentPhoto];
+
+    photoChanging = true;
+
+    albumImage.classList.remove("flip-in");
+    albumImage.classList.add("flip-out");
+
+    const preload = new Image();
+
+    preload.onload = () => {
+        updatePhoto(preload.src, photo);
+    };
+
+    preload.onerror = () => {
+        updatePhoto(null, photo);
+    };
+
+    preload.src = photo.src;
+}
+
+function updatePhoto(source, photo) {
+
+    setTimeout(() => {
+
+        if (source) {
+            albumImage.src = source;
+            albumImage.alt = photo.title;
+            albumImage.style.display = "block";
+            removeFallback();
+        } else {
+            albumImage.style.display = "none";
+            showFallback();
+        }
+
+        photoTitle.textContent = photo.title;
+        photoDescription.textContent = photo.description;
+
+        albumCount.textContent =
+            String(currentPhoto + 1).padStart(2, "0") +
+            " / " +
+            String(photos.length).padStart(2, "0");
+
+        albumProgress.style.width =
+            ((currentPhoto + 1) / photos.length * 100) + "%";
+
+        albumImage.classList.remove("flip-out");
+
+        if (source) {
+            albumImage.classList.add("flip-in");
+        }
+
+        photoChanging = false;
+
+    }, 200);
+}
+
+function showFallback() {
+
+    removeFallback();
+
+    const fallback = document.createElement("div");
+
+    fallback.className = "image-fallback";
+    fallback.id = "imageFallback";
+    fallback.textContent = "Ce souvenir n'a pas pu être chargé. ♡";
+
+    document.getElementById("photoWrap").appendChild(fallback);
+}
+
+function removeFallback() {
+
+    const fallback = document.getElementById("imageFallback");
+
+    if (fallback) fallback.remove();
+}
+
+document.getElementById("previousPhoto").addEventListener("click", () => {
+    displayPhoto(currentPhoto - 1);
+});
+
+document.getElementById("nextPhoto").addEventListener("click", () => {
+    displayPhoto(currentPhoto + 1);
+});
+
+
+/* =========================================
+   LIGHTBOX
+========================================= */
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+
+albumImage.addEventListener("click", () => {
+
+    if (!albumImage.src || albumImage.style.display === "none") return;
+
+    lightboxImage.src = photos[currentPhoto].src;
+    lightboxImage.alt = photos[currentPhoto].title;
+
+    lightbox.classList.add("open");
+});
+
+function closeLightbox() {
+    lightbox.classList.remove("open");
+    lightboxImage.src = "";
+}
+
+document.getElementById("closeLightbox").addEventListener("click", closeLightbox);
+
+lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) closeLightbox();
+});
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        closeLightbox();
+    }
+
+    if (lightbox.classList.contains("open")) {
+
+        if (event.key === "ArrowRight") {
+            displayPhoto(currentPhoto + 1);
+            lightboxImage.src = photos[currentPhoto].src;
+        }
+
+        if (event.key === "ArrowLeft") {
+            displayPhoto(currentPhoto - 1);
+            lightboxImage.src = photos[currentPhoto].src;
+        }
+    }
+});
+
+
+/* =========================================
+   MUSIQUE
+========================================= */
+
+const music = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+const musicLabel = document.getElementById("musicLabel");
+const musicBars = document.getElementById("musicBars");
+
+function updateMusicDisplay() {
+
+    if (music.paused) {
+
+        musicButton.textContent = "▶";
+        musicButton.setAttribute("aria-label", "Lancer la musique");
+        musicLabel.textContent = "Notre chanson";
+        musicBars.classList.remove("playing");
+
+    } else {
+
+        musicButton.textContent = "Ⅱ";
+        musicButton.setAttribute("aria-label", "Mettre la musique en pause");
+        musicLabel.textContent = "En lecture...";
+        musicBars.classList.add("playing");
+    }
+}
+
+async function toggleMusic() {
+
+    if (music.paused) {
+
+        try {
+
+            await music.play();
+            updateMusicDisplay();
+
+        } catch (error) {
+
+            musicLabel.textContent = "Lecture indisponible";
+            console.error("Erreur de lecture audio :", error);
+        }
+
+    } else {
+
+        music.pause();
+        updateMusicDisplay();
+    }
+}
+
+musicButton.addEventListener("click", toggleMusic);
+
+music.addEventListener("play", updateMusicDisplay);
+music.addEventListener("pause", updateMusicDisplay);
+music.addEventListener("ended", updateMusicDisplay);
+
+music.addEventListener("error", () => {
+    musicLabel.textContent = "Musique introuvable";
+});
+
+
+/* =========================================
+   VÉRIFICATION DES IMAGES
+========================================= */
+
+document.querySelectorAll("img").forEach(img => {
+
+    img.addEventListener("error", () => {
+        console.error("Image introuvable :", img.getAttribute("src"));
+    });
+
+});
+
+
+/* =========================================
+   INITIALISATION
+========================================= */
+
+document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active", "leaving");
+    screen.style.display = "none";
+});
+
+document.getElementById("passwordScreen").style.display = "flex";
+document.getElementById("passwordScreen").classList.add("active");
+
+updateMusicDisplay();
+
+</script>
+
+</body>
+</html>
