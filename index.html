@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fffdf9">
+
+<title>ESTHERENSA — Une histoire à part</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --white: #fffdf9;
+    --cream: #f5f0e9;
+    --khaki: #a39b7b;
+    --khaki-dark: #706b52;
+    --brown: #292820;
+    --soft-brown: #777263;
+    --line: #e8e1d6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    background: var(--white);
+    color: var(--brown);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.serif {
+    font-family: 'Playfair Display', serif;
+}
+
+.elegant {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.eyebrow {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--khaki-dark);
+}
+
+.section {
+    padding: 110px 7%;
+}
+
+.section-inner {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* =================================
+   PAGE MOT DE PASSE
+================================= */
+
+#gate {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    transition: opacity .8s ease, visibility .8s ease;
+}
+
+#gate.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.gate-content {
+    width: 100%;
+    max-width: 390px;
+    text-align: center;
+}
+
+.gate-symbol {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    color: var(--khaki);
+    margin-bottom: 35px;
+}
+
+.gate-content .eyebrow {
+    margin-bottom: 18px;
+}
+
+.gate-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 11vw, 58px);
+    font-weight: 400;
+    letter-spacing: 1px;
+    line-height: 1.1;
+}
+
+.gate-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-style: italic;
+    color: var(--soft-brown);
+    margin: 18px 0 35px;
+}
+
+.gate-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    padding: 15px;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 5px;
+    outline: none;
+    color: var(--brown);
+}
+
+.gate-input:focus {
+    border-color: var(--khaki);
+}
+
+.gate-button {
+    margin-top: 30px;
+    padding: 15px 34px;
+    background: var(--khaki-dark);
+    color: white;
+    border: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.gate-button:hover {
+    background: var(--brown);
+}
+
+.gate-error {
+    color: #a16c60;
+    font-size: 11px;
+    margin-top: 15px;
+    min-height: 18px;
+}
+
+.gate-footer {
+    margin-top: 65px;
+    color: var(--khaki);
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* =================================
+   CONTENU PRINCIPAL
+================================= */
+
+#mainContent {
+    display: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+#mainContent.visible {
+    opacity: 1;
+}
+
+/* =================================
+   NAVIGATION
+================================= */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,253,249,.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232,225,214,.65);
+}
+
+.nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: var(--brown);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 27px;
+    align-items: center;
+}
+
+.nav-links a {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--soft-brown);
+    text-decoration: none;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--khaki-dark);
+}
+
+/* =================================
+   LECTEUR MUSIQUE
+================================= */
+
+.music-control {
+    position: fixed;
+    right: 20px;
+    bottom: 22px;
+    z-index: 150;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 15px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: 0 5px 25px rgba(40,35,25,.08);
+    border-radius: 50px;
+}
+
+.music-control button {
+    border: none;
+    background: transparent;
+    color: var(--khaki-dark);
+    font-size: 15px;
+}
+
+.music-control span {
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* =================================
+   ACCUEIL
+================================= */
+
+.hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 135px 7% 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--white);
+    text-align: center;
+}
+
+.hero-inner {
+    width: 100%;
+    max-width: 800px;
+}
+
+.hero .eyebrow {
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(55px, 12vw, 110px);
+    line-height: 1.05;
+    letter-spacing: -3px;
+}
+
+.hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(22px, 4vw, 32px);
+    color: var(--khaki-dark);
+    margin: 20px 0 35px;
+}
+
+.hero-image {
+    width: min(310px, 80%);
+    height: 400px;
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--cream);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-caption {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--soft-brown);
+    margin-top: 25px;
+}
+
+.scroll-hint {
+    margin-top: 45px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--khaki-dark);
+    text-transform: uppercase;
+}
+
+.scroll-hint span {
+    display: block;
+    font-size: 22px;
+    margin-top: 10px;
+    animation: arrowMove 1.5s infinite;
+}
+
+@keyframes arrowMove {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+}
+
+/* =================================
+   INTRODUCTION
+================================= */
+
+.intro {
+    background: var(--cream);
+    text-align: center;
+}
+
+.intro h2 {
+    max-width: 780px;
+    margin: 25px auto;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.intro-text {
+    max-width: 570px;
+    margin: auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    line-height: 1.8;
+    color: var(--soft-brown);
+}
+
+/* =================================
+   HISTOIRE
+================================= */
+
+.story {
+    background: var(--white);
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.story-image {
+    height: 510px;
+    overflow: hidden;
+    background: var(--cream);
+}
+
+.story-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.story-copy .eyebrow {
+    margin-bottom: 20px;
+}
+
+.story-copy h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.story-copy p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.8;
+    color: var(--soft-brown);
+    margin-bottom: 15px;
+}
+
+/* =================================
+   GALERIE PHOTO
+================================= */
+
+.gallery {
+    background: var(--cream);
+}
+
+.gallery-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.gallery-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(37px, 6vw, 60px);
+    font-weight: 400;
+    margin-top: 15px;
+}
+
+.gallery-heading p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 21px;
+    color: var(--soft-brown);
+    margin-top: 12px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    background: #e9e4d9;
+    cursor: zoom-in;
+}
+
+.gallery-item:nth-child(1) {
+    grid-column: 1 / 6;
+    height: 440px;
+}
+
+.gallery-item:nth-child(2) {
+    grid-column: 7 / 13;
+    height: 350px;
+    margin-top: 80px;
+}
+
+.gallery-item:nth-child(3) {
+    grid-column: 2 / 7;
+    height: 430px;
+    margin-top: 20px;
+}
+
+.gallery-item:nth-child(4) {
+    grid-column: 8 / 13;
+    height: 400px;
+    margin-top: 60px;
+}
+
+.gallery-item:nth-child(5) {
+    grid-column: 1 / 6;
+    height: 390px;
+    margin-top: 30px;
+}
+
+.gallery-item:nth-child(6) {
+    grid-column: 7 / 13;
+    height: 450px;
+    margin-top: 75px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.045);
+}
+
+.gallery-item figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 35px 20px 18px;
+    color: white;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 21px;
+    background: linear-gradient(transparent, rgba(25,24,20,.45));
+}
+
+/* =================================
+   CITATION
+================================= */
+
+.quote-section {
+    padding: 130px 7%;
+    background: var(--khaki-dark);
+    color: var(--white);
+    text-align: center;
+}
+
+.quote-section .eyebrow {
+    color: #ded8c5;
+}
+
+.quote-section blockquote {
+    max-width: 850px;
+    margin: 30px auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(30px, 5vw, 49px);
+    line-height: 1.45;
+}
+
+.quote-section .quote-sign {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #ded8c5;
+}
+
+/* =================================
+   LETTRE
+================================= */
+
+.letter-section {
+    background: var(--white);
+    text-align: center;
+}
+
+.letter-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(38px, 6vw, 58px);
+    margin: 20px 0 45px;
+}
+
+.letter {
+    max-width: 730px;
+    margin: auto;
+    padding: 55px clamp(25px, 7vw, 70px);
+    text-align: left;
+    border: 1px solid var(--line);
+    background: #fffefa;
+}
+
+.letter p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    line-height: 1.9;
+    color: #655f52;
+    margin-bottom: 20px;
+}
+
+.letter .signature {
+    text-align: right;
+    margin-top: 35px;
+    font-style: italic;
+    font-size: 27px;
+    color: var(--khaki-dark);
+}
+
+/* =================================
+   PAGE FINALE
+================================= */
+
+.final-section {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 7%;
+    background: var(--cream);
+    text-align: center;
+}
+
+.final-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 75px);
+    font-weight: 400;
+    margin: 25px 0;
+}
+
+.final-section p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-style: italic;
+    color: var(--soft-brown);
+}
+
+.final-heart {
+    color: var(--khaki-dark);
+    font-size: 30px;
+    margin-top: 35px;
+}
+
+/* =================================
+   PIED DE PAGE
+================================= */
+
+footer {
+    padding: 35px 20px;
+    text-align: center;
+    background: var(--white);
+    border-top: 1px solid var(--line);
+}
+
+footer p {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--khaki-dark);
+    text-transform: uppercase;
+}
+
+/* =================================
+   ANIMATIONS AU DÉFILEMENT
+================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .9s ease, transform .9s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =================================
+   AGRANDISSEMENT DES PHOTOS
+================================= */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: rgba(25,24,20,.94);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.lightbox button {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 35px;
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media(max-width: 700px) {
+
+    .navbar {
+        padding: 17px 5%;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 8px;
+        letter-spacing: .5px;
+    }
+
+    .nav-logo {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .section {
+        padding: 85px 6%;
+    }
+
+    .hero {
+        padding-top: 125px;
+    }
+
+    .hero-image {
+        height: 350px;
+        width: min(280px, 85%);
+    }
+
+    .story-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .story-image {
+        height: 420px;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .gallery-item:nth-child(n) {
+        grid-column: auto;
+        height: 270px;
+        margin-top: 0;
+    }
+
+    .gallery-item:nth-child(2),
+    .gallery-item:nth-child(4),
+    .gallery-item:nth-child(6) {
+        margin-top: 35px;
+    }
+
+    .gallery-item figcaption {
+        font-size: 17px;
+        padding: 28px 10px 12px;
+    }
+
+    .letter {
+        padding: 35px 23px;
+    }
+
+    .letter p {
+        font-size: 20px;
+    }
+}
+
+@media(max-width: 380px) {
+
+    .nav-links {
+        gap: 8px;
+    }
+
+    .nav-links a {
+        font-size: 7px;
+    }
+
+    .gallery-item:nth-child(n) {
+        height: 220px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIQUE -->
+
+<audio id="music" loop preload="auto">
+    <source src="audio.mp3.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- PAGE MOT DE PASSE -->
+
+<div id="gate">
+
+    <div class="gate-content">
+
+        <div class="gate-symbol">✧</div>
+
+        <div class="eyebrow">Un univers créé pour toi</div>
+
+        <h1>Estherensa</h1>
+
+        <div class="gate-subtitle">
+            Certaines personnes méritent un endroit à part.
+        </div>
+
+        <input
+            type="password"
+            id="password"
+            class="gate-input"
+            placeholder="Notre date spéciale"
+            autocomplete="off"
+        >
+
+        <button class="gate-button" id="unlock">
+            Découvrir mon univers
+        </button>
+
+        <div class="gate-error" id="error"></div>
+
+        <div class="gate-footer">
+            Avec amour, pour toi.
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SITE PRINCIPAL -->
+
+<div id="mainContent">
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <a href="#accueil" class="nav-logo">ESTHERENSA.</a>
+
+        <div class="nav-links">
+            <a href="#histoire">Histoire</a>
+            <a href="#galerie">Galerie</a>
+            <a href="#lettre">Lettre</a>
+        </div>
+
+    </nav>
+
+
+    <!-- LECTEUR MUSIQUE -->
+
+    <div class="music-control">
+
+        <button id="musicToggle" aria-label="Mettre la musique en pause">Ⅱ</button>
+
+        <span id="musicStatus">Notre chanson</span>
+
+    </div>
+
+
+    <!-- ACCUEIL -->
+
+    <header class="hero" id="accueil">
+
+        <div class="hero-inner">
+
+            <div class="eyebrow reveal">
+                Une histoire qui m'est précieuse
+            </div>
+
+            <h1 class="reveal">ESTHERENSA</h1>
+
+            <div class="hero-subtitle reveal">
+                Mon histoire préférée.
+            </div>
+
+            <div class="hero-image reveal">
+                <img src="B.JPG" alt="Estherensa">
+            </div>
+
+            <div class="hero-caption reveal">
+                Il y a des personnes qui rendent le monde plus beau.
+            </div>
+
+            <div class="scroll-hint">
+                Continuer à découvrir
+                <span>↓</span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="section intro">
+
+        <div class="section-inner">
+
+            <div class="eyebrow reveal">
+                Quelques mots pour toi
+            </div>
+
+            <h2 class="reveal">
+                Je voulais créer quelque chose qui te ressemble.
+                Quelque chose de doux, de beau et d'unique.
+            </h2>
+
+            <p class="intro-text reveal">
+                Pas simplement une page internet, mais un petit univers
+                dans lequel chaque image, chaque mot et chaque détail
+                te rappellent à quel point tu comptes pour moi.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- NOTRE HISTOIRE -->
+
+    <section class="section story" id="histoire">
+
+        <div class="section-inner story-grid">
+
+            <div class="story-image reveal">
+
+                <img src="B1.JPG" alt="Un souvenir d'Estherensa" loading="lazy">
+
+            </div>
+
+            <div class="story-copy">
+
+                <div class="eyebrow reveal">
+                    Une personne particulière
+                </div>
+
+                <h2 class="reveal">
+                    Une beauté qui ne se résume pas à une image.
+                </h2>
+
+                <p class="reveal">
+                    Il y a ton sourire, ton regard, ton élégance et cette
+                    manière bien à toi d'occuper une place dans mes pensées.
+                </p>
+
+                <p class="reveal">
+                    Mais au-delà de ce que les yeux peuvent voir,
+                    c'est aussi la personne que tu es qui rend
+                    notre histoire précieuse à mes yeux.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- GALERIE -->
+
+    <section class="section gallery" id="galerie">
+
+        <div class="section-inner">
+
+            <div class="gallery-heading">
+
+                <div class="eyebrow reveal">
+                    Quelques instants de toi
+                </div>
+
+                <h2 class="reveal">
+                    Un album à part.
+                </h2>
+
+                <p class="reveal">
+                    Six images, chacune avec son charme.
+                </p>
+
+            </div>
+
+            <div class="gallery-grid">
+
+                <figure class="gallery-item reveal">
+                    <img src="B.JPG" alt="Estherensa, portrait" loading="lazy">
+                    <figcaption>Ton regard.</figcaption>
+                </figure>
+
+                <figure class="gallery-item reveal">
+                    <img src="B1.JPG" alt="Estherensa, sourire" loading="lazy">
+                    <figcaption>Ton sourire.</figcaption>
+                </figure>
+
+                <figure class="gallery-item reveal">
+                    <img src="B2.JPG" alt="Estherensa, élégance" loading="lazy">
+                    <figcaption>Ton élégance.</figcaption>
+                </figure>
+
+                <figure class="gallery-item reveal">
+                    <img src="B3.JPG" alt="Estherensa, beauté naturelle" loading="lazy">
+                    <figcaption>Ta beauté naturelle.</figcaption>
+                </figure>
+
+                <figure class="gallery-item reveal">
+                    <img src="B4.JPG" alt="Estherensa, portrait" loading="lazy">
+                    <figcaption>Une femme à part.</figcaption>
+                </figure>
+
+                <figure class="gallery-item reveal">
+                    <img src="B5.JPG" alt="Estherensa, souvenir" loading="lazy">
+                    <figcaption>Mon Estherensa.</figcaption>
+                </figure>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CITATION -->
+
+    <section class="quote-section">
+
+        <div class="section-inner">
+
+            <div class="eyebrow reveal">
+                Une pensée
+            </div>
+
+            <blockquote class="reveal">
+                « Certaines rencontres ne changent pas seulement
+                nos journées. Elles donnent une autre couleur
+                à notre vie. »
+            </blockquote>
+
+            <div class="quote-sign reveal">
+                Pour Estherensa
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LETTRE -->
+
+    <section class="section letter-section" id="lettre">
+
+        <div class="section-inner">
+
+            <div class="eyebrow reveal">
+                Ce que je voulais te dire
+            </div>
+
+            <h2 class="reveal">
+                Une lettre pour toi.
+            </h2>
+
+            <div class="letter reveal">
+
+                <p>Mon Estherensa,</p>
+
+                <p>
+                    Je voulais simplement te dire merci pour presque
+                    deux belles années passées ensemble. Merci pour
+                    les souvenirs, les sourires et tous ces moments
+                    que nous avons partagés.
+                </p>
+
+                <p>
+                    Je sais que j'ai mes défauts et que je ne suis pas
+                    toujours parfait, mais je fais de mon mieux chaque
+                    jour pour devenir meilleur pour toi.
+                </p>
+
+                <p>
+                    Je t'aime profondément. Et lorsque je pense à notre
+                    avenir, je ne souhaite qu'une chose : que ce soit toi,
+                    la femme avec qui je construirai ma vie.
+                </p>
+
+                <p>
+                    Je ne sais pas ce que demain nous réserve, mais
+                    j'aimerais continuer cette histoire avec toi,
+                    avancer ensemble et créer encore beaucoup
+                    de beaux souvenirs.
+                </p>
+
+                <p class="signature">
+                    Avec tout mon amour. ♡
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PAGE FINALE -->
+
+    <section class="final-section">
+
+        <div class="section-inner">
+
+            <div class="eyebrow reveal">
+                Et pour finir...
+            </div>
+
+            <h2 class="reveal">
+                Toi, tout simplement.
+            </h2>
+
+            <p class="reveal">
+                Je suis heureux que nos chemins se soient croisés.
+            </p>
+
+            <div class="final-heart reveal">
+                Je t'aime mon bébé. ❤️
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>Créé avec amour — ESTHERENSA</p>
+    </footer>
+
+</div>
+
+
+<!-- PHOTO AGRANDIE -->
+
+<div class="lightbox" id="lightbox">
+
+    <button id="closeLightbox" aria-label="Fermer">×</button>
+
+    <img id="lightboxImage" src="" alt="Photo agrandie">
+
+</div>
+
+
+<script>
+
+/* =================================
+   MOT DE PASSE
+================================= */
+
+const gate = document.getElementById("gate");
+const password = document.getElementById("password");
+const error = document.getElementById("error");
+const mainContent = document.getElementById("mainContent");
+
+const acceptedPasswords = [
+    "11aout",
+    "1108",
+    "11/08",
+    "11-08"
+];
+
+const music = document.getElementById("music");
+const musicToggle = document.getElementById("musicToggle");
+const musicStatus = document.getElementById("musicStatus");
+
+let unlocked = false;
+
+document.getElementById("unlock").addEventListener("click", unlockSite);
+
+password.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        unlockSite();
+    }
+});
+
+async function unlockSite() {
+
+    if (unlocked) return;
+
+    const value = password.value
+        .toLowerCase()
+        .replace(/\s/g, "");
+
+    if (!acceptedPasswords.includes(value)) {
+
+        error.textContent = "Ce petit univers attend la bonne personne.";
+
+        password.value = "";
+        password.focus();
+
+        return;
+    }
+
+    unlocked = true;
+    error.textContent = "";
+
+    // Le démarrage est tenté pendant le clic de validation.
+    try {
+
+        await music.play();
+
+        updateMusic();
+
+    } catch (e) {
+
+        musicStatus.textContent = "Appuie sur lecture";
+
+        console.log("Lecture audio bloquée par le navigateur :", e);
+    }
+
+    gate.classList.add("hidden");
+
+    mainContent.style.display = "block";
+
+    requestAnimationFrame(() => {
+
+        mainContent.classList.add("visible");
+
+        document.querySelectorAll(".reveal").forEach(element => {
+            revealObserver.observe(element);
+        });
+
+    });
+
+    setTimeout(() => {
+        gate.style.display = "none";
+    }, 850);
+
+    window.scrollTo(0, 0);
+}
+
+
+/* =================================
+   MUSIQUE
+================================= */
+
+function updateMusic() {
+
+    if (music.paused) {
+
+        musicToggle.textContent = "▶";
+        musicStatus.textContent = "Notre chanson";
+
+    } else {
+
+        musicToggle.textContent = "Ⅱ";
+        musicStatus.textContent = "En lecture";
+
+    }
+}
+
+musicToggle.addEventListener("click", async () => {
+
+    if (music.paused) {
+
+        try {
+            await music.play();
+        } catch (e) {
+            console.log("Impossible de lancer la musique :", e);
+        }
+
+    } else {
+
+        music.pause();
+
+    }
+
+    updateMusic();
+});
+
+music.addEventListener("play", updateMusic);
+music.addEventListener("pause", updateMusic);
+
+music.addEventListener("error", () => {
+    musicStatus.textContent = "Musique introuvable";
+});
+
+
+/* =================================
+   ANIMATIONS AU DÉFILEMENT
+================================= */
+
+const revealObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            revealObserver.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+
+/* =================================
+   GALERIE : AGRANDISSEMENT
+================================= */
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+
+document.querySelectorAll(".gallery-item img").forEach(img => {
+
+    img.addEventListener("click", () => {
+
+        if (!img.complete || !img.naturalWidth) return;
+
+        lightboxImage.src = img.src;
+        lightboxImage.alt = img.alt;
+
+        lightbox.classList.add("open");
+
+    });
+
+});
+
+function closeLightbox() {
+
+    lightbox.classList.remove("open");
+
+    lightboxImage.src = "";
+
+}
+
+document.getElementById("closeLightbox").addEventListener("click", closeLightbox);
+
+lightbox.addEventListener("click", event => {
+
+    if (event.target === lightbox) {
+        closeLightbox();
+    }
+
+});
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        closeLightbox();
+    }
+
+});
+
+
+/* =================================
+   GESTION DES IMAGES MANQUANTES
+================================= */
+
+document.querySelectorAll("img").forEach(img => {
+
+    img.addEventListener("error", () => {
+
+        if (img.dataset.fallbackShown) return;
+
+        img.dataset.fallbackShown = "true";
+        img.style.display = "none";
+
+        const fallback = document.createElement("div");
+
+        fallback.style.cssText = `
+            min-height:220px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:#f5f0e9;
+            color:#706b52;
+            font-family:'Cormorant Garamond',serif;
+            font-size:21px;
+            text-align:center;
+            padding:20px;
+        `;
+
+        fallback.textContent = "Un souvenir précieux. ♡";
+
+        img.parentElement.appendChild(fallback);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
